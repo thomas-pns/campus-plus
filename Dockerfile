@@ -1,12 +1,14 @@
 # Campus+ : image du serveur (appli web + API)
-FROM node:22-slim AS appli
+# Les deux premières étapes produisent du JavaScript (identique quel que soit le processeur) :
+# elles tournent sur la machine de construction, sans émulation, même pour l'image ARM.
+FROM --platform=$BUILDPLATFORM node:22-slim AS appli
 WORKDIR /src/client
 COPY client/package.json client/package-lock.json ./
 RUN npm ci
 COPY client ./
 RUN npm run build
 
-FROM node:22-slim AS serveur
+FROM --platform=$BUILDPLATFORM node:22-slim AS serveur
 WORKDIR /src/server
 COPY server/package.json server/package-lock.json ./
 RUN npm ci

@@ -1,0 +1,46 @@
+# Campus+ sur un serveur Linux (Oracle Cloud ou autre), avec HTTPS automatique et mises à jour automatiques.
+# Mode d'emploi : docs/oracle.md. Le nom de domaine se règle dans le fichier .env (voir .env.exemple).
+services:
+  campus-plus:
+    image: ghcr.io/thomas-pns/campus-plus:latest
+    container_name: campus-plus
+    restart: unless-stopped
+    volumes:
+      - ./data:/data          # données chiffrées + clé de chiffrement : à sauvegarder
+    environment:
+      SYNC_MINUTES: "15"
+      # ONEDRIVE_CLIENT_ID: ""   # facultatif, voir docs/onedrive.md
+    mem_limit: 512m
+    labels:
+      - com.centurylinklabs.watchtower.enable=true
+
+  # Proxy HTTPS : obtient et renouvelle tout seul le certificat Let's Encrypt pour $DOMAINE.
+  caddy:
+    image: caddy:2
+    container_name: caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAINE: ${DOMAINE:?Renseigne DOMAINE dans le fichier .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./caddy:/data
+    depends_on:
+      - campus-plus
+    labels:
+      - com.centurylinklabs.watchtower.enable=true
+
+  # Mises à jour automatiques. Fork maintenu : l'image containrrr/watchtower ne marche plus avec Docker 29.
+  watchtower:
+    image: nickfedor/watchtower:latest
+    container_name: watchtower
+    restart: unless-stopped
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      WATCHTOWER_LABEL_ENABLE: "true"     # ne touche qu'aux conteneurs marqués ci-dessus
+      WATCHTOWER_CLEANUP: "true"          # supprime les anciennes images (sinon le disque se remplit)
+      WATCHTOWER_POLL_INTERVAL: "300"     # vérifie toutes les 5 minutes
+      TZ: Europe/Paris

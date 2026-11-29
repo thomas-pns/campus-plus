@@ -1,5 +1,7 @@
 # Déploiement de Campus+ sur le NAS
 
+> **Le NAS est indisponible ?** Voir [docs/oracle.md](docs/oracle.md) pour héberger Campus+ sur un serveur Oracle Cloud gratuit.
+
 Même principe qu'All-In Club : GitHub fabrique l'image Docker à chaque envoi sur `main`,
 le NAS la télécharge, et le proxy inversé DSM la rend accessible en HTTPS.
 

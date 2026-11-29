@@ -1,0 +1,4 @@
+{$DOMAINE} {
+	encode zstd gzip
+	reverse_proxy campus-plus:3000
+}
