@@ -109,7 +109,9 @@ export function Reglages({ d, maintenant, horsLigne, surRetour, surActualiser, s
       </section>
 
       <ReglagesOneDrive horsLigne={horsLigne} maintenant={maintenant} avant={
-        <Ligne icone="mail" couleur="sarcelle" libelle="Mails PARTAGE triés" valeur={mailsActifs ? 'Activés' : 'Désactivés'} chevron surClic={surMails} />
+        d.mails
+          ? <Ligne icone="mail" couleur="sarcelle" libelle="Mails PARTAGE triés" valeur={mailsActifs ? 'Activés' : 'Désactivés'} chevron surClic={surMails} />
+          : <Ligne icone="mail" couleur="sarcelle" libelle="Mails de l’école" valeur="Outlook" chevron surClic={() => window.open('https://outlook.office.com/mail/', '_blank', 'noopener')} />
       } />
 
       <ReglagesNotifications horsLigne={horsLigne} />

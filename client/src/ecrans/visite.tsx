@@ -53,8 +53,7 @@ const ETAPES_BASE: Etape[] = [
   { onglet: 'aujourdhui', cible: ['.tuiles'], titre: 'Tes widgets', texte: 'Notes, nouveaux fichiers ou alertes, au choix dans les réglages. Avec « Notes en boosters », chaque nouvelle note s’ouvre comme un paquet de cartes.', exemple: 'booster' },
   { onglet: 'planning', cible: ['.segments'], titre: 'Planning', texte: 'Jour, semaine ou mois. Les flèches font avancer ou reculer, et « Aujourd’hui » te ramène à la date du jour.' },
   { onglet: 'cours', cible: ['.bloc .carte.liste', '.onglets button:nth-child(3)'], titre: 'Cours', texte: 'Tous tes fichiers e-campus. Ouvre un cours : ils sont rangés par type (cours, TD, TP, annales), et tu peux y créer un devoir.' },
-  { onglet: 'alertes', cible: ['.segments button:first-child', '.segments'], titre: 'Boîte : les alertes', texte: 'Tout ce qui change : salle, horaire, nouvelle note, nouveau fichier, examen. Les mêmes que les notifications.' },
-  { onglet: 'alertes', cible: ['.segments button:nth-child(2)', '.segments'], titre: 'Boîte : tes mails', texte: 'Tes mails PARTAGE, triés : profs et école en premier, avec les salles, examens et devoirs repérés. À activer ici ; tu peux corriger un expéditeur mal classé.' },
+  { onglet: 'alertes', cible: ['.segments button:first-child', '.onglets button:nth-child(4)'], titre: 'Boîte : les alertes', texte: 'Tout ce qui change : salle, horaire, nouvelle note, nouveau fichier, examen. Les mêmes que les notifications.' },
   { onglet: 'scolarite', cible: ['.onglets button:nth-child(5)'], titre: 'Scolarité', texte: 'Tes notes, tes moyennes par matière et tes absences.' },
   { onglet: 'aujourdhui', cible: ['.avatar'], titre: 'Réglages', texte: 'Notifications, thème sombre, OneDrive… et cette visite, si tu veux la revoir. Bonne rentrée !' },
 ];

@@ -45,7 +45,7 @@ bash installer.sh
 
 Le script installe Docker, ouvre les ports 80 et 443 dans le pare-feu de la VM (les images Ubuntu d'Oracle les bloquent), télécharge les fichiers dans `~/campus-plus`, demande l'adresse (par ex. `campusplus.duckdns.org`) et démarre tout.
 
-Vérification : `https://campusplus.duckdns.org/api/sante` affiche `{"ok":true}`.
+Vérification : `https://campusplus.duckdns.org/api/sante` affiche `{"ok":true,"version":"…"}`. La version est le commit GitHub de l'image : quand elle correspond au dernier commit de `main`, la mise à jour est arrivée (elle s'affiche aussi en bas des Réglages).
 
 ## 5. Au quotidien
 
@@ -63,3 +63,4 @@ df -h /                           # place restante sur le disque
 
 - Les données du NAS ne sont pas nécessaires : chaque élève se reconnecte et tout est resynchronisé depuis MyCPE et e-campus.
 - L'adresse change : il faut réinstaller l'appli sur l'écran d'accueil depuis la nouvelle adresse et réactiver les notifications dans Réglages.
+- Pour que l'ancienne adresse renvoie vers la nouvelle (et nettoie les applis installées), voir [`deploy/demenagement`](../deploy/demenagement/README.md).

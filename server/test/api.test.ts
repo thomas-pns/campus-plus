@@ -90,7 +90,7 @@ describe('serveur Campus+ de bout en bout (faux WebAurion)', () => {
   });
 
   it('répond à la sonde de santé sans session', async () => {
-    expect((await get('/api/sante')).json()).toEqual({ ok: true });
+    expect((await get('/api/sante')).json()).toEqual({ ok: true, version: 'dev' });
   });
 
   it('protège toutes les routes de données', async () => {

@@ -109,7 +109,7 @@ export async function creerApp(s: Services): Promise<FastifyInstance> {
     return rep.code(404).send({ erreur: 'Introuvable' });
   });
 
-  app.get('/api/sante', async () => ({ ok: true }));
+  app.get('/api/sante', async () => ({ ok: true, version: process.env.CAMPUS_VERSION ?? 'dev' }));
 
   /* ---------- Connexion ---------- */
 

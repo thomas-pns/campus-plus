@@ -15,7 +15,7 @@ type Rubrique = (typeof RUBRIQUES)[number]['id'];
 const LIENS: { nom: string; texte: string; adresse: string; icone: NomIcone; couleur: string }[] = [
   { nom: 'MyCPE', texte: 'Certificats de scolarité, bulletins, justificatifs d’absence', adresse: 'https://mycpe.cpe.fr/', icone: 'diplome', couleur: 'bleu' },
   { nom: 'e-campus', texte: 'Cours, dépôts de devoirs, forums', adresse: 'https://e-campus.cpe.fr/', icone: 'livre', couleur: 'sarcelle' },
-  { nom: 'PARTAGE', texte: 'Messagerie de l’école', adresse: 'https://partage.cpe.fr/', icone: 'mail', couleur: 'bleu-fonce' },
+  { nom: 'Outlook', texte: 'Messagerie de l’école', adresse: 'https://outlook.office.com/mail/', icone: 'mail', couleur: 'bleu-fonce' },
   { nom: 'FileSender', texte: 'Envoyer de gros fichiers (connexion CPE)', adresse: 'https://filesender.renater.fr/', icone: 'partager', couleur: 'violet' },
   { nom: 'Support informatique', texte: 'Compte, mot de passe, Wi-Fi', adresse: 'https://support.cpe.fr/', icone: 'serveur', couleur: 'gris' },
 ];

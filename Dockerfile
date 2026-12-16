@@ -2,6 +2,10 @@
 # Les deux premières étapes produisent du JavaScript (identique quel que soit le processeur) :
 # elles tournent sur la machine de construction, sans émulation, même pour l'image ARM.
 FROM --platform=$BUILDPLATFORM node:22-slim AS appli
+# Commit et date de construction, affichés dans Réglages (fournis par GitHub Actions).
+ARG COMMIT=dev
+ARG DATE_CONSTRUCTION=
+ENV COMMIT=$COMMIT DATE_CONSTRUCTION=$DATE_CONSTRUCTION
 WORKDIR /src/client
 COPY client/package.json client/package-lock.json ./
 RUN npm ci
@@ -16,6 +20,8 @@ COPY server ./
 RUN npm run build
 
 FROM node:22-slim
+ARG COMMIT=dev
+ENV CAMPUS_VERSION=$COMMIT
 ENV NODE_ENV=production PORT=3000 DATA_DIR=/data CLIENT_DIR=/app/client
 WORKDIR /app
 COPY server/package.json server/package-lock.json ./

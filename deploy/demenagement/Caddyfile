@@ -1,0 +1,24 @@
+# HTTP simple : le HTTPS de l'ancienne adresse reste assuré par le proxy inversé de l'ancien serveur.
+:80 {
+	header Cache-Control "no-store"
+
+	# L'ancienne appli installée interroge encore /api/… : on lui dit clairement que c'est fini.
+	handle /api/* {
+		header Content-Type "application/json; charset=utf-8"
+		respond `{"erreur":"Campus+ a déménagé : {$NOUVELLE_ADRESSE}"}` 410
+	}
+
+	# Nouveau service worker qui remplace l'ancien, vide ses caches puis se désinstalle.
+	handle /sw.js {
+		root * /srv
+		file_server
+	}
+
+	# Toute autre page : l'avis de déménagement.
+	handle {
+		root * /srv
+		rewrite * /index.html
+		templates
+		file_server
+	}
+}

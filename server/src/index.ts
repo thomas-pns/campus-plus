@@ -26,10 +26,14 @@ const cours = new SynchroCours(depot, comptes, coffre, config.dossierDonnees, ()
   journal: (m) => console.log(`[cours] ${m}`),
   surNouvellesAlertes: (id, alertes) => notifications.alertes(id, alertes),
 });
-const mails = new SynchroMails(depot, comptes, () => new PartageClient(), {
-  journal: (m) => console.log(`[mails] ${m}`),
-  surNouvellesAlertes: (id, alertes) => notifications.alertes(id, alertes),
-});
+// CPE a remplacé PARTAGE par Outlook (Microsoft 365) en décembre 2026 : la lecture des mails PARTAGE est coupée.
+// MAILS_PARTAGE=1 la réactive (si PARTAGE revenait ou pour une autre école sous Zimbra).
+const mails = process.env.MAILS_PARTAGE === '1'
+  ? new SynchroMails(depot, comptes, () => new PartageClient(), {
+    journal: (m) => console.log(`[mails] ${m}`),
+    surNouvellesAlertes: (id, alertes) => notifications.alertes(id, alertes),
+  })
+  : undefined;
 const onedrive = config.onedriveClientId
   ? new SynchroOneDrive(depot, cours, { clientId: config.onedriveClientId, tenant: config.onedriveTenant, journal: (m) => console.log(`[onedrive] ${m}`) })
   : undefined;

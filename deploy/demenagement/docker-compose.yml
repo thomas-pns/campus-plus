@@ -1,0 +1,16 @@
+# « Campus+ a déménagé » : à faire tourner sur l'ANCIEN serveur, à la place de Campus+.
+# Les appareils qui ouvrent encore l'ancienne adresse voient la nouvelle, et les applis installées
+# depuis l'ancienne adresse sont nettoyées (leur ancien service worker se désinstalle tout seul).
+# Mode d'emploi : README.md de ce dossier.
+services:
+  demenagement:
+    image: caddy:2
+    container_name: campus-plus-demenagement
+    restart: unless-stopped
+    ports:
+      - "8790:80"            # le proxy inversé de l'ancien serveur envoie l'ancienne adresse ici
+    environment:
+      NOUVELLE_ADRESSE: "https://campusplus.duckdns.org"   # à adapter
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./site:/srv:ro

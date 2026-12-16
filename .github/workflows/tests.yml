@@ -38,9 +38,15 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Date de construction
+        id: date
+        run: echo "valeur=$(TZ=Europe/Paris date +'%d/%m/%Y %H:%M')" >> "$GITHUB_OUTPUT"
       - uses: docker/build-push-action@v6
         with:
           context: .
+          build-args: |
+            COMMIT=${{ github.sha }}
+            DATE_CONSTRUCTION=${{ steps.date.outputs.valeur }}
           push: true
           # amd64 : le NAS Synology ; arm64 : serveurs ARM (Oracle Cloud Ampere, Raspberry Pi…)
           platforms: linux/amd64,linux/arm64
